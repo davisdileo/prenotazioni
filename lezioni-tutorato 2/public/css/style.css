@@ -1,0 +1,395 @@
+/* ---------------------------------------------------------------
+   Stile minimale, ispirato alle presentazioni Keynote (stessa identità
+   visiva della web app dei quiz di Analisi Matematica): molto spazio
+   bianco, tipografia di sistema, accenti sobri, ombre leggerissime.
+   --------------------------------------------------------------- */
+
+:root {
+  --ink: #1d1d1f;
+  --ink-soft: #6e6e73;
+  --ink-faint: #a1a1a6;
+  --hairline: rgba(0, 0, 0, 0.08);
+  --surface: #ffffff;
+  --bg: #fbfbfd;
+  --accent: #0071e3;
+  --accent-soft: #eaf2fe;
+  --good: #1d7a46;
+  --good-soft: #e6f6ec;
+  --warn: #a86400;
+  --warn-soft: #fdf1de;
+  --bad: #c0392b;
+  --bad-soft: #fdeceb;
+  --radius: 18px;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-font-smoothing: antialiased; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.wrap {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 8px 24px 96px;
+}
+
+.wrap.wide { max-width: 1080px; }
+
+header.top {
+  padding: 56px 24px 32px;
+  text-align: center;
+  position: relative;
+}
+
+header.top h1 {
+  margin: 0;
+  font-size: 2.1rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+header.top p {
+  margin: 10px 0 0;
+  font-size: 1.02rem;
+  font-weight: 400;
+  color: var(--ink-soft);
+}
+
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 20px 24px 0;
+}
+.top-bar .who { font-size: 0.9rem; color: var(--ink-soft); }
+.top-bar .who strong { color: var(--ink); }
+.top-bar button { margin: 0; }
+
+.card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 40px;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.04), 0 12px 32px rgba(0,0,0,0.05);
+  margin-top: 28px;
+}
+
+.card.tight { padding: 28px 30px; }
+
+h2 {
+  margin: 0 0 6px;
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+h3 {
+  margin: 0 0 4px;
+  font-size: 1.02rem;
+  font-weight: 600;
+}
+
+label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin: 22px 0 8px;
+}
+
+input[type=text], input[type=password], input[type=number], input[type=date], input[type=time] {
+  width: 100%;
+  padding: 13px 14px;
+  border: 1px solid var(--hairline);
+  background: var(--bg);
+  border-radius: 12px;
+  font-size: 1rem;
+  color: var(--ink);
+  font-family: inherit;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 980px;
+  padding: 12px 24px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-family: inherit;
+  background: var(--accent);
+  color: white;
+  margin-top: 20px;
+  margin-right: 10px;
+  transition: transform 0.1s ease, opacity 0.15s ease, background 0.15s ease;
+  letter-spacing: -0.005em;
+}
+
+button:hover { opacity: 0.88; }
+button:active { transform: scale(0.98); }
+
+button.secondary {
+  background: var(--bg);
+  color: var(--accent);
+  border: 1px solid var(--hairline);
+}
+
+button.danger { background: var(--bad); }
+button.small { padding: 7px 16px; font-size: 0.82rem; margin-top: 0; }
+button:disabled { opacity: 0.35; cursor: not-allowed; }
+
+.error {
+  color: var(--bad);
+  font-size: 0.88rem;
+  margin-top: 14px;
+}
+.success {
+  color: var(--good);
+  font-size: 0.88rem;
+  margin-top: 14px;
+}
+
+.muted { color: var(--ink-soft); font-size: 0.9rem; }
+
+.tabs {
+  display: flex;
+  gap: 6px;
+  background: var(--bg);
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+  padding: 4px;
+  margin-bottom: 4px;
+}
+.tabs button {
+  flex: 1;
+  margin: 0;
+  background: transparent;
+  color: var(--ink-soft);
+  box-shadow: none;
+}
+.tabs button.active {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+th, td {
+  text-align: left;
+  padding: 12px 10px;
+  border-bottom: 1px solid var(--hairline);
+}
+th {
+  color: var(--ink-faint);
+  font-weight: 600;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.stats-row {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+.stat {
+  flex: 1;
+  min-width: 120px;
+  background: var(--surface);
+  border-radius: 16px;
+  padding: 20px 16px;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.04), 0 8px 24px rgba(0,0,0,0.04);
+  text-align: center;
+}
+.stat .num { font-size: 1.9rem; font-weight: 700; color: var(--ink); letter-spacing: -0.02em; }
+.stat .lab { font-size: 0.76rem; color: var(--ink-soft); margin-top: 4px; text-transform: uppercase; letter-spacing: 0.03em; }
+
+/* ---------------- Navigazione settimanale ---------------- */
+.week-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+.week-nav .label {
+  font-weight: 600;
+  font-size: 1.05rem;
+  letter-spacing: -0.01em;
+}
+.week-nav button { margin: 0; }
+
+/* ---------------- Griglia settimanale a colonne ---------------- */
+.week-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 12px;
+}
+@media (max-width: 900px) {
+  .week-grid { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+}
+
+.day-col {
+  background: var(--bg);
+  border: 1px solid var(--hairline);
+  border-radius: 14px;
+  padding: 14px 10px;
+  min-height: 110px;
+}
+.day-col.today { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.day-col .day-label {
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--ink-soft);
+  margin-bottom: 2px;
+}
+.day-col .day-date {
+  font-size: 0.82rem;
+  color: var(--ink-faint);
+  margin-bottom: 10px;
+}
+
+.slot-chip {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: 10px;
+  padding: 9px 10px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 8px;
+  cursor: pointer;
+  transition: border-color 0.12s, background 0.12s;
+}
+.slot-chip:hover { border-color: var(--accent); background: var(--accent-soft); }
+
+.slot-chip.free {
+  background: var(--good-soft);
+  border-color: transparent;
+  color: var(--good);
+  cursor: default;
+}
+.slot-chip.free:hover { background: var(--good-soft); }
+
+.slot-chip.booked {
+  background: var(--accent-soft);
+  border-color: transparent;
+  color: var(--accent);
+  cursor: default;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+}
+.slot-chip.booked .x {
+  color: var(--bad);
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0 4px;
+}
+
+.slot-chip.bookable {
+  background: var(--surface);
+  border: 1px dashed #b9d8fb;
+  color: var(--accent);
+}
+.slot-chip.bookable:hover { background: var(--accent-soft); border-style: solid; }
+
+.slot-empty { font-size: 0.78rem; color: var(--ink-faint); padding: 6px 0; }
+
+/* ---------------- Modale prenotazione ---------------- */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(29,29,31,0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 50;
+}
+.modal {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 32px;
+  max-width: 380px;
+  width: 100%;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+}
+.modal .time-row {
+  display: flex;
+  gap: 12px;
+  margin-top: 8px;
+}
+.modal .time-row > div { flex: 1; }
+.modal .actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+/* ---------------- Liste prenotazioni ---------------- */
+.booking-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 4px;
+  border-bottom: 1px solid var(--hairline);
+}
+.booking-row:last-child { border-bottom: none; }
+.booking-row .info { font-size: 0.94rem; }
+.booking-row .info .d { font-weight: 600; }
+.booking-row .info .t { color: var(--ink-soft); font-size: 0.86rem; }
+.booking-row .who { color: var(--ink-soft); font-size: 0.86rem; margin-left: 8px; }
+
+.badge {
+  display: inline-block;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+.badge.upcoming { background: var(--accent-soft); color: var(--accent); }
+.badge.past { background: #f2f2f4; color: var(--ink-faint); }
+
+.students-list .row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 4px;
+  border-bottom: 1px solid var(--hairline);
+}
+.students-list .row:last-child { border-bottom: none; }
+
+.section-divider {
+  border: none;
+  border-top: 1px solid var(--hairline);
+  margin: 32px 0;
+}

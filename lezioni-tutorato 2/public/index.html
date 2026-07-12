@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Lezioni di tutorato — Accesso</title>
+<link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+<header class="top">
+  <h1>Lezioni di tutorato</h1>
+  <p>Accedi per gestire o prenotare le lezioni</p>
+</header>
+
+<div class="wrap" id="app">
+  <div class="card">
+    <h2>Accedi</h2>
+    <p class="muted">Inserisci le credenziali che ti sono state comunicate.</p>
+
+    <label for="username">Username</label>
+    <input type="text" id="username" autocomplete="username" />
+
+    <label for="password">Password</label>
+    <input type="password" id="password" autocomplete="current-password" />
+
+    <div id="error" class="error" style="display:none;"></div>
+
+    <button id="loginBtn">Accedi</button>
+  </div>
+</div>
+
+<script src="/js/common.js"></script>
+<script src="/js/login.js"></script>
+</body>
+</html>
